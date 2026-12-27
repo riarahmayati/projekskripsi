@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('petani', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('poktan_id')->constrained('poktan')->restrictOnDelete();
             $table->char('nik', 16)->unique();
             $table->char('no_kk', 16)->nullable();
             $table->string('nama', 100);

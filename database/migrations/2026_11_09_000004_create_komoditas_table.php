@@ -10,8 +10,11 @@ return new class extends Migration
     {
         Schema::create('komoditas', function (Blueprint $table) {
             $table->id();
-            $table->string('nama', 50)->unique();
+            $table->foreignId('poktan_id')->constrained('poktan')->restrictOnDelete();
+            $table->string('nama', 50);
             $table->timestamps();
+
+            $table->unique(['poktan_id', 'nama']);
         });
     }
 

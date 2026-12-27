@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\MilikPoktanPengguna;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Table('penggunaan_lahan')]
 #[Fillable(['lahan_id', 'musim_tanam_id', 'komoditas_id', 'luas_tanam_m2'])]
+#[ScopedBy([MilikPoktanPengguna::class])]
 class PenggunaanLahan extends Model
 {
     /**

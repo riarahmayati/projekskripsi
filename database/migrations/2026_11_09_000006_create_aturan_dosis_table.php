@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('aturan_dosis', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('poktan_id')->constrained('poktan')->restrictOnDelete();
             $table->string('kecamatan', 50);
             $table->foreignId('komoditas_id')->constrained('komoditas')->restrictOnDelete();
             $table->foreignId('jenis_pupuk_id')->constrained('jenis_pupuk')->restrictOnDelete();
